@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: pulsechat-server
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install && npm run db:use:postgres && npx prisma generate && npx prisma db push
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_ORIGINS
+        value: https://*.vercel.app,capacitor://localhost,http://localhost
